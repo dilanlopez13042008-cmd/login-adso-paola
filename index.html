@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login ADSO</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; padding-top: 50px; }
+        .login-card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 300px; }
+        input { width: 90%; margin-bottom: 10px; padding: 8px; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Iniciar Sesión</h2>
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <input type="password" id="pass" placeholder="Contraseña">
+        <button onclick="autenticar()">Entrar</button>
+        <p id="mensaje"></p>
+    </div>
+
+    <script>
+        async function autenticar() {
+            const correo = document.getElementById('correo').value;
+            const password = document.getElementById('pass').value;
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ correo, password })
+            });
+            const data = await res.json();
+            document.getElementById('mensaje').innerText = data.mensaje || data;
+        }
+    </script>
+</body>
+</html>
